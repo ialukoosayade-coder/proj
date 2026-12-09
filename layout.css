@@ -1,0 +1,186 @@
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Estructura general */
+.app-layout {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+}
+
+/* Barra superior */
+.topbar {
+    grid-area: header;
+    background-color: #222;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #4da6ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.btn-perfil {
+    padding: 8px 15px;
+    background-color: #4da6ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Barra lateral */
+.sidebar {
+    grid-area: sidebar;
+    background-color: #ddd;
+    padding: 20px;
+}
+
+.sidebar ul {
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+.sidebar li {
+    margin-bottom: 12px;
+}
+
+/* Contenido principal */
+.main-content {
+    grid-area: main;
+    padding: 25px;
+}
+
+.main-content h1 {
+    margin-bottom: 20px;
+}
+
+/* Graella de proyectos */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Tarjetas */
+.project-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card-header,
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-card h2 {
+    margin: 15px 0;
+}
+
+.project-card p {
+    margin-bottom: 20px;
+}
+
+.card-footer {
+    margin-top: auto;
+}
+
+.tag {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #ddd;
+}
+
+.tag-web {
+    background-color: #cce5ff;
+}
+
+.tag-app {
+    background-color: #d4edda;
+}
+
+.tag-xml {
+    background-color: #fff3cd;
+}
+
+/* Footer */
+.footer {
+    grid-area: footer;
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .app-layout {
+        grid-template-columns: 180px 1fr;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Móvil */
+@media (max-width: 600px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
